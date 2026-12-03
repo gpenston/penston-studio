@@ -58,6 +58,12 @@
       white-space: nowrap;
     }
     .cost-amount.is-muted { color: var(--text-tertiary); }
+    /* Under 360px the nowrap amount no longer fits beside the item and the
+       list's overflow:hidden clipped it (~33px at 320px). Stack the row. */
+    @media (max-width: 359px) {
+      .cost-row { flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px 18px; }
+      .cost-amount { white-space: normal; }
+    }
     .feature h3 .tag-optional {
       font-size: 13px;
       font-weight: 500;
