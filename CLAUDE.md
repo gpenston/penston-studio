@@ -29,6 +29,8 @@ Static HTML/CSS website for [penston.studio](https://penston.studio), the person
 └── sitemap.xml
 ```
 
+**This repo is public.** Internal plans, briefs and exploration mocks live in the private gpenston-portfolio repo under `docs/penston-studio/` (moved there 2026-12-03, including the studio's `next-session-plan.md`). Don't add plans, notes or personal details here.
+
 ## SEO and machine-readable bits
 
 - **Sitemap:** `sitemap.xml` lists every indexable page by hand. **Add a new product page here when you create it** (Pour Over was missing until 2026-10-30). `/notes/` is deliberately left out and carries `noindex, nofollow`; `robots.txt` does not `Disallow` it, because a crawler blocked by robots.txt never sees the noindex.
