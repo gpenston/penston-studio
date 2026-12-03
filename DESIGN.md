@@ -11,10 +11,12 @@ colors:
   primary-text-light: "#b23f00"
   primary-text-hover-light: "#963500"
   accent-cool: "#7aa9a3"
+  accent-cool-text-light: "#3d6b68"
+  accent-cool-text-hover-light: "#2f5a57"
   surface: "#0a0a0a"
   surface-raised: "#141414"
   surface-overlay: "#1c1c1c"
-  on-surface: "#ececea"
+  on-surface: "#ececec"
   on-surface-muted: "#b3b3b3"
   on-surface-faint: "#8f8f8f"
   border-subtle: "rgba(255,255,255,0.08)"
@@ -208,11 +210,13 @@ Neutral grays with a single evocative accent. Values below are the **dark
   dark (5.65:1 on `#0a0a0a`). Hover partner is `--accent-text-hover`
   (`#963500` light, `#ff7a33` dark).
 - **Accent Cool — Muted Teal (#7aa9a3):** A secondary, quieter emphasis. Drives
-  the one-word headline emphasis and the pullquote highlight marker. Light
-  mode: `#3d6b68`.
+  the one-word headline emphasis. As text it is `--accent-cool-text`: the teal
+  itself in dark (7.57:1), `#3d6b68` in light (6.00:1 on white; hover
+  `#2f5a57`). `--accent-cool` stays `#7aa9a3` in both modes for fills and
+  graphics. Same tokens and values as gpenston.com (2026-12-03).
 - **Surface — Near-Black (#0a0a0a):** The page background. Raised (`#141414`)
   and overlay (`#1c1c1c`) layers carry cards and chips.
-- **On-Surface (#ececea):** Primary text and headlines.
+- **On-Surface (#ececec):** Primary text and headlines.
 - **On-Surface Muted (#b3b3b3):** Body copy asides, secondary text.
 - **On-Surface Faint (#8f8f8f):** Meta and metadata. 6.12:1 on the page.
 - **Borders:** white at 8% (subtle) and 18% (medium) alpha. Used on the hairline

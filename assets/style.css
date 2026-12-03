@@ -142,7 +142,7 @@ html.vt-mode.vt-to-light::view-transition-new(root) {
   --bg-primary:    #0a0a0a;
   --bg-secondary:  #141414;
   --bg-tertiary:   #1c1c1c;
-  --text-primary:  #ececea;
+  --text-primary:  #ececec;
   --text-secondary:#b3b3b3;
   --text-tertiary: #8f8f8f;
   --border-light:  rgba(255, 255, 255, 0.08);
@@ -155,7 +155,12 @@ html.vt-mode.vt-to-light::view-transition-new(root) {
   --accent-text:       var(--accent);
   --accent-text-hover: #ff7a33;
   --accent-cool:   #7aa9a3;
-  --accent-cool-hover: #9ac4be;
+  /* Teal text (the one-word headline <em>, the OCR chip). The brand teal
+     clears AA on the dark surfaces (7.57:1 on --bg-primary), so it is its own
+     text color here; light mode swaps in a darker teal. Same tokens and
+     values as gpenston.com (2026-12-03). */
+  --accent-cool-text:       #7aa9a3;
+  --accent-cool-text-hover: #9ac4be;
   --on-accent:     #0a0a0a;
   --grid-line:     rgba(255, 255, 255, 0.08);
   --graph-line:    rgba(255, 255, 255, 0.05);
@@ -224,8 +229,9 @@ html.vt-mode.vt-to-light::view-transition-new(root) {
   --accent-hover:  #d94f00;
   --accent-text:       #b23f00;   /* rust: 5.83:1 on white, 5.39:1 on bg-secondary */
   --accent-text-hover: #963500;   /* 7.48:1 on white */
-  --accent-cool:   #3d6b68;
-  --accent-cool-hover: #2a6070;
+  --accent-cool:   #7aa9a3;   /* fills and graphics only: 2.21:1 on white */
+  --accent-cool-text:       #3d6b68;   /* 6.00:1 on white, 5.55:1 on bg-secondary, 5.07:1 on bg-tertiary */
+  --accent-cool-text-hover: #2f5a57;   /* 7.72:1 on white */
   --on-accent:     #141414;   /* 5.26:1 on #eb5a00; white would be 3.50:1 */
   --grid-line:     rgba(20, 20, 20, 0.035);
   --graph-line:    rgba(20, 20, 20, 0.03);
@@ -573,7 +579,7 @@ main { position: relative; overflow-x: clip; }
   max-width: 640px;
   text-wrap: balance;
 }
-.big-h2 em { font-style: normal; color: var(--accent-cool); }
+.big-h2 em { font-style: normal; color: var(--accent-cool-text); }
 
 /* ----- Studio body copy (Home) -------------------------------------- */
 .studio-body {
@@ -895,7 +901,7 @@ main { position: relative; overflow-x: clip; }
   margin-bottom: 24px;
   text-wrap: balance;
 }
-.hero-headline em { font-style: normal; color: var(--accent-cool); }
+.hero-headline em { font-style: normal; color: var(--accent-cool-text); }
 
 .hero-sub {
   font-size: 17px;
@@ -1055,7 +1061,7 @@ main { position: relative; overflow-x: clip; }
   font-weight: var(--label-weight);
   letter-spacing: var(--label-tracking);
   text-transform: uppercase;
-  color: var(--accent-cool);
+  color: var(--accent-cool-text);
   background: var(--bg-secondary);
   border-radius: var(--r-md);
   padding: 2px 6px;

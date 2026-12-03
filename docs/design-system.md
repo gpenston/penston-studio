@@ -22,7 +22,7 @@
 --bg-primary:     #0a0a0a;
 --bg-secondary:   #141414;   /* card / panel */
 --bg-tertiary:    #1c1c1c;   /* hover / pressed / selected */
---text-primary:   #ececea;
+--text-primary:   #ececec;
 --text-secondary: #b3b3b3;
 --text-tertiary:  #8f8f8f;   /* meta, 6.12:1 on bg-primary */
 --border-light:   rgba(255,255,255,0.08);
@@ -30,7 +30,9 @@
 --accent:         #eb5a00;   /* signal orange — fills, rings, icons */
 --accent-text:    var(--accent);   /* 5.65:1 on bg-primary */
 --accent-text-hover: #ff7a33;
---accent-cool:    #7aa9a3;   /* faded teal — <em> emphasis only */
+--accent-cool:    #7aa9a3;   /* faded teal: fills and graphics */
+--accent-cool-text: #7aa9a3; /* the <em> word; 7.57:1 on bg-primary */
+--accent-cool-text-hover: #9ac4be;
 --image-outline:  oklch(1 0 0 / 0.1);
 --highlight:      rgba(64,220,228,0.52);  /* pullquote .hl — bright cyan wash */
 ```
@@ -50,7 +52,9 @@
 --accent:         #eb5a00;   /* same orange as dark: 3.50:1 on white */
 --accent-text:    #b23f00;   /* rust: 5.83:1 on white, 5.39:1 on bg-secondary */
 --accent-text-hover: #963500; /* 7.48:1 on white */
---accent-cool:    #3d6b68;
+--accent-cool:    #7aa9a3;   /* fills only: 2.21:1 on white */
+--accent-cool-text: #3d6b68; /* 6.00:1 on white, 5.07:1 on bg-tertiary */
+--accent-cool-text-hover: #2f5a57; /* 7.72:1 on white */
 --on-accent:      #141414;   /* 5.26:1 on #eb5a00; white would be 3.50:1 */
 --image-outline:  oklch(0 0 0 / 0.1);
 --highlight:      rgba(0,175,190,0.30);
@@ -74,7 +78,7 @@ pages in both modes at 1280, 375 and 320px.
 ### Rules
 
 - **One accent at a time.** `--accent` is the only saturated color on the page.
-- **`--accent-cool` is a whisper.** Use it for one word in a headline and nowhere else.
+- **The cool teal is a whisper.** Use it for one word in a headline (and the OCR format chip) and nowhere else. Text takes `--accent-cool-text`; `--accent-cool` is for fills and graphics. Both match gpenston.com (2026-12-03: the dark text primary moved from `#ececea` to `#ececec` and the teal got a text token, so the two sites share every color value).
 - **Background grid is default.** Every page has a faint dot grid (`background-size: 48px 48px`, white 8% in dark, ink 3.5% in light) over a worn graph-paper line grid. Fainter than before the port.
 - **Paper grain is always on.** A `body::before` fixed pseudo-element adds a ~3% feTurbulence SVG grain for organic texture. Dark: 2.2%, Light: 1.8%. Never remove it.
 - **No gradients.** The site is flat. (The old orange disc gradient and the hero horizon glow were removed in the June 2026 cleanup — don't reintroduce decorative gradients.)
@@ -130,7 +134,7 @@ never a phrase.
 ### Rules
 
 - **Display weight is 700–800.** Hero display sits at 800, section headlines and base headings at 700. The sizes in the table were left as they were when Archivo replaced Hanken (2026-10-31); the wide cut sets larger on the line, which suits the poster-scale heroes.
-- **One emphasized word per headline.** Wrap it in `<em>` and it renders in `--accent-cool`, not italic.
+- **One emphasized word per headline.** Wrap it in `<em>` and it renders in `--accent-cool-text`, not italic.
   ```html
   <h2>Small and <em>considered</em>.</h2>
   ```
@@ -316,7 +320,7 @@ An ordinary `h2` (so heading order is valid), Archivo 700 on the section-heading
 
 ### Big H2 (section headline)
 
-Archivo (width 115), weight 700, `clamp(36px, 6vw, 56px)` (see §3 Scale — `big-h2`), `text-wrap: balance`, `max-width: 640px`. Usually has one `<em>` word in `--accent-cool`. No hard breaks.
+Archivo (width 115), weight 700, `clamp(36px, 6vw, 56px)` (see §3 Scale — `big-h2`), `text-wrap: balance`, `max-width: 640px`. Usually has one `<em>` word in `--accent-cool-text`. No hard breaks.
 
 ### Feature tiles (product features)
 
