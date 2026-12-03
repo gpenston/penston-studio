@@ -1,25 +1,26 @@
 # penston.studio — Next-Session Plan (post-critique)
 
-_Written 2026-07-11, after a `/design-critique` pass on the homepage, Markedly, and Pour Over. Updated 2026-09-14 — Workstream A shipped (see below); two new items carried over from a same-day session._
+_Written 2026-07-11, after a `/design-critique` pass on the homepage, Markedly, and Pour Over. Updated 2026-09-14 (Workstream A shipped) and 2026-12-03 (status)._
 
 ---
 
-## Status — 2026-10-31
+## Status — 2026-12-03
 
 **Shipped since the sections below were written** (the critique findings and workstreams that follow are historical; the de-slop pass of 2026-10-29/30 and the type system of 2026-10-31 reshaped most of what they describe, e.g. there are no more numbered plates or `PL. 01` captions):
 
 - The 2026-10-29 palette and de-slop port from gpenston.com (flat white and neutral near-black, no eyebrows/numbering/dividers), the SEO pass, branded 404, icons, `llms.txt` (#58).
-- **The two-family type system** (#59): Archivo for headings (width 115) and narrow labels (width 75), Hanken for body, nav and buttons, no mono webfont, OG cards regenerated.
-- **Follow-ups** (#60, #61): header wordmark in Archivo; the home hero leads with "Penston Studio" plus a small "George Penston" byline and the home bar has no wordmark; pullquotes in Hanken 700; "Catalogue" renamed "Projects"; "View full portfolio ↗" (labels start with a verb; only buttons that leave the site carry the arrow). Rules are in `DESIGN.md` and `docs/design-system.md` §3 and §5.
+- **The two-family type system** (#59): Archivo for headings (width 115) and narrow labels, Hanken for body, nav and buttons, no mono webfont, OG cards regenerated. **Labels moved from width 75 to 88 on 2026-11-02 (#66)**, matching gpenston.com.
+- **Follow-ups** (#60 to #63): header wordmark in Archivo; the home hero leads with "Penston Studio" plus a small "George Penston" byline and the home bar has no wordmark; Archivo limited to display roles with Hanken below; pullquotes in Hanken 600; a 13px floor; "Catalogue" renamed "Projects"; "View full portfolio ↗". Rules are in `DESIGN.md` and `docs/design-system.md` §3 and §5.
+- **Performance** (#65, #71): fonts self-hosted from `assets/fonts/` (no Google `@import`), inline SVG icons, WebP app icons, WebP lazy sized product screenshots. Lighthouse mobile 100/100/100/100 after #65.
+- **Joining words and touch targets** (#67 to #69), OS theme following (#70), the Pour Over GitHub links (#72), narrow-phone fixes (#73).
+- **Colors** (2026-12-03): every color token has the same value as gpenston.com. Dark `--text-primary` is `#ececec`, and teal text uses `--accent-cool-text`.
 
 **Open, in rough priority:**
 
-1. **Real-screen review of every studio page** in both modes on a phone and an iPad (Safari overscroll, tap/press states, the product switcher, the home hero at 375px and in dark mode). Not done after the type change; George has only reviewed the headline pages live.
-2. **Checks skipped on the type work:** `node scripts/test-motion.mjs` (from this checkout; tests both sites), Lighthouse on `/`, `/markedly/` and `/pour-over/`, and a VoiceOver pass on the new home hero order (h1, byline, bio, button).
-3. **Archivo's font weight.** The `@import` pulls the full width range (62–125) for only two uses (75 and 115). If Lighthouse flags it, self-host a subset; the studio has no build step, so that means committing a `woff2` under `assets/fonts/` and an `@font-face` instead of the Google `@import`.
-4. **Carried over from 2026-09-14 (not touched since; re-check before trusting):** the Markedly plate restage in both modes, and the page-transition jitter (Option 3).
-5. **Cache-buster:** `style.css?v=85` was not bumped for the 2026-10-31 CSS changes. It doesn't matter on Vercel (`cache-control: max-age=0, must-revalidate` plus an ETag means browsers revalidate every time), but bump it if the host or a CDN in front ever changes.
-6. **Mirror the portfolio's homepage lineup change** only if the studio ever grows a "featured work" list; today it has none.
+1. **Real-screen review of every studio page** in both modes on a phone and an iPad (Safari overscroll, tap/press states, the product switcher, the home hero at 375px and in dark mode). George has reviewed the headline pages live, not the rest on real devices.
+2. **VoiceOver pass** on the home hero order (h1, byline, bio, button). `scripts/test-motion.mjs` passed on 2026-11-01 in Chromium and WebKit (after #64).
+3. **Carried over from 2026-09-14 (not touched since; re-check before trusting):** the Markedly plate restage in both modes (#71 converted the shots to WebP but did not restage them), and the page-transition jitter (Option 3).
+4. **Mirror the portfolio's homepage lineup change** only if the studio ever grows a "featured work" list; today it has none.
 
 ---
 
