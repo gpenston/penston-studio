@@ -11,8 +11,9 @@ colors:
   primary-text-light: "#b23f00"
   primary-text-hover-light: "#963500"
   accent-cool: "#7aa9a3"
-  accent-cool-text-light: "#3d6b68"
-  accent-cool-text-hover-light: "#2f5a57"
+  accent-cool-text: "#759d98"
+  accent-cool-text-light: "#20716d"
+  accent-cool-text-hover-light: "#045e5a"
   surface: "#0a0a0a"
   surface-raised: "#141414"
   surface-overlay: "#1c1c1c"
@@ -210,10 +211,10 @@ Neutral grays with a single evocative accent. Values below are the **dark
   dark (5.65:1 on `#0a0a0a`). Hover partner is `--accent-text-hover`
   (`#963500` light, `#ff7a33` dark).
 - **Accent Cool — Muted Teal (#7aa9a3):** A secondary, quieter emphasis. Drives
-  the one-word headline emphasis. As text it is `--accent-cool-text`: the teal
-  itself in dark (7.57:1), `#3d6b68` in light (6.00:1 on white; hover
-  `#2f5a57`). `--accent-cool` stays `#7aa9a3` in both modes for fills and
-  graphics. Same tokens and values as gpenston.com (2026-12-03).
+  the one-word headline emphasis. As text it is `--accent-cool-text`: a step
+  softer than the teal in dark (`#759d98`, 6.63:1) and a more saturated
+  `#20716d` in light (5.76:1 on white; hover `#045e5a`). `--accent-cool`
+  stays `#7aa9a3` in both modes for fills and graphics. Same tokens and values as gpenston.com (2026-12-03).
 - **Surface — Near-Black (#0a0a0a):** The page background. Raised (`#141414`)
   and overlay (`#1c1c1c`) layers carry cards and chips.
 - **On-Surface (#ececec):** Primary text and headlines.

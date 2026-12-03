@@ -31,8 +31,8 @@
 --accent-text:    var(--accent);   /* 5.65:1 on bg-primary */
 --accent-text-hover: #ff7a33;
 --accent-cool:    #7aa9a3;   /* faded teal: fills and graphics */
---accent-cool-text: #7aa9a3; /* the <em> word; 7.57:1 on bg-primary */
---accent-cool-text-hover: #9ac4be;
+--accent-cool-text: #759d98; /* the <em> word; 6.63:1 on bg-primary */
+--accent-cool-text-hover: #95b8b3;
 --image-outline:  oklch(1 0 0 / 0.1);
 --highlight:      rgba(64,220,228,0.52);  /* pullquote .hl — bright cyan wash */
 ```
@@ -53,8 +53,8 @@
 --accent-text:    #b23f00;   /* rust: 5.83:1 on white, 5.39:1 on bg-secondary */
 --accent-text-hover: #963500; /* 7.48:1 on white */
 --accent-cool:    #7aa9a3;   /* fills only: 2.21:1 on white */
---accent-cool-text: #3d6b68; /* 6.00:1 on white, 5.07:1 on bg-tertiary */
---accent-cool-text-hover: #2f5a57; /* 7.72:1 on white */
+--accent-cool-text: #20716d; /* 5.76:1 on white, 4.87:1 on bg-tertiary */
+--accent-cool-text-hover: #045e5a; /* 7.63:1 on white */
 --on-accent:      #141414;   /* 5.26:1 on #eb5a00; white would be 3.50:1 */
 --image-outline:  oklch(0 0 0 / 0.1);
 --highlight:      rgba(0,175,190,0.30);

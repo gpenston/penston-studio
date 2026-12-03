@@ -155,12 +155,11 @@ html.vt-mode.vt-to-light::view-transition-new(root) {
   --accent-text:       var(--accent);
   --accent-text-hover: #ff7a33;
   --accent-cool:   #7aa9a3;
-  /* Teal text (the one-word headline <em>, the OCR chip). The brand teal
-     clears AA on the dark surfaces (7.57:1 on --bg-primary), so it is its own
-     text color here; light mode swaps in a darker teal. Same tokens and
+  /* Teal text (the one-word headline <em>, the OCR chip). Dark uses a step
+     softer than the brand teal; light swaps in a darker, more saturated teal. Same tokens and
      values as gpenston.com (2026-12-03). */
-  --accent-cool-text:       #7aa9a3;
-  --accent-cool-text-hover: #9ac4be;
+  --accent-cool-text:       #759d98;   /* a step softer than the brand teal: 6.63:1 on --bg-primary */
+  --accent-cool-text-hover: #95b8b3;
   --on-accent:     #0a0a0a;
   --grid-line:     rgba(255, 255, 255, 0.08);
   --graph-line:    rgba(255, 255, 255, 0.05);
@@ -230,8 +229,8 @@ html.vt-mode.vt-to-light::view-transition-new(root) {
   --accent-text:       #b23f00;   /* rust: 5.83:1 on white, 5.39:1 on bg-secondary */
   --accent-text-hover: #963500;   /* 7.48:1 on white */
   --accent-cool:   #7aa9a3;   /* fills and graphics only: 2.21:1 on white */
-  --accent-cool-text:       #3d6b68;   /* 6.00:1 on white, 5.55:1 on bg-secondary, 5.07:1 on bg-tertiary */
-  --accent-cool-text-hover: #2f5a57;   /* 7.72:1 on white */
+  --accent-cool-text:       #20716d;   /* 5.76:1 on white, 5.33:1 on bg-secondary, 4.87:1 on bg-tertiary */
+  --accent-cool-text-hover: #045e5a;   /* 7.63:1 on white */
   --on-accent:     #141414;   /* 5.26:1 on #eb5a00; white would be 3.50:1 */
   --grid-line:     rgba(20, 20, 20, 0.035);
   --graph-line:    rgba(20, 20, 20, 0.03);
