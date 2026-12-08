@@ -175,7 +175,7 @@ never a phrase.
 ### Responsive (max-width: 600px)
 
 - Plates collapse to single column.
-- **Sticky chrome back-link:** text hidden on mobile — glyph (`//` or `<`) only. Product switcher labels remain visible. This prevents the "PENSTON STUDIO" label from wrapping to two lines.
+- **Sticky chrome mark:** on project and notes pages the GP mark carries "Penston Studio" beside it on desktop; the name hides on phones, leaving the logo. Product switcher labels remain visible.
 - No hamburger menu — nav is always visible.
 - `main { overflow-x: visible }` on mobile allows product-showcase full-bleed. The `.instr-hero` has its own `overflow: hidden` to contain the disc ornament.
 
@@ -234,7 +234,7 @@ A single `position: sticky` `<header class="sticky-chrome">` (a landmark) shared
 <header class="sticky-chrome">
   <div class="unified-bar">
     <!-- Left: home and 404 = the GP mark (a.nav-mark.home-mark, no wordmark);
-         product and notes pages = back-link -->
+         project and notes pages = the same mark plus .home-mark-name (desktop only) -->
     <a class="nav-mark home-mark" aria-label="Penston Studio, home">…</a>
     <!-- Centre: home, 404 and product pages = nav.unified-nav > ul.product-switcher;
          notes = .page-util-links -->
@@ -245,9 +245,9 @@ A single `position: sticky` `<header class="sticky-chrome">` (a landmark) shared
 </header>
 ```
 
-**The home page has no wordmark in the bar** (changed 2026-10-31): the hero already leads with "Penston Studio" (h1) and a small `.hero-byline` "George Penston" beneath it. **Since 2026-12-08 the home bar carries the full nav from first paint**, matching gpenston.com: the GP monogram on the left (`.home-mark`, 35px, 32px on phones, blend rules copied from the portfolio's `.gp-logo`) and the product switcher in the centre with no active pill. Before that the home bar held only the toggle, so the projects only appeared in the bar once you opened one. The 404 page uses the same bar (absolute paths); the "// Penston Studio" mark is gone everywhere. We chose "always shown" over "reveal on scroll": the bar is already sticky, gpenston.com shows its nav from the start, and a reveal would hide the links from the first view and add a motion state with focus to manage. The wordmark text, wherever it appears, is Archivo 15px/700 (width 115, inherited from `<html>`) in `--text-primary`, the same face as the name on gpenston.com. **On product pages** the left slot is a back-link (`<a class="back-link nav-mark" aria-label="Penston Studio">`) with a chevron glyph and `<span class="back-link-text nav-text">`. The label is on the link because the text is hidden at ≤600px.
+**The home page has no wordmark in the bar** (changed 2026-10-31): the hero already leads with "Penston Studio" (h1) and a small `.hero-byline` "George Penston" beneath it. **Since 2026-12-08 the home bar carries the full nav from first paint**, matching gpenston.com: the GP monogram on the left (`.home-mark`, 35px, 32px on phones, blend rules copied from the portfolio's `.gp-logo`) and the product switcher in the centre with no active pill. Before that the home bar held only the toggle, so the projects only appeared in the bar once you opened one. The 404 page uses the same bar (absolute paths); the "// Penston Studio" mark is gone everywhere. We chose "always shown" over "reveal on scroll": the bar is already sticky, gpenston.com shows its nav from the start, and a reveal would hide the links from the first view and add a motion state with focus to manage. The wordmark text, wherever it appears, is Archivo 15px/700 (width 115, inherited from `<html>`) in `--text-primary`, the same face as the name on gpenston.com. **On project and notes pages** the left slot is the same GP mark (`a.nav-mark.home-mark`, `aria-label="Penston Studio, home"`) with `<span class="home-mark-name">Penston Studio</span>` beside it, hidden at ≤600px, the way gpenston.com pairs its mark with "George Penston". It replaced the chevron back link on 2026-12-08: on phones the bare caret looked like a stray glyph, and the logo now anchors every page the same way.
 
-**Navigational controls are 8px rects** (switcher items, util links, back link, mode toggle). Hover and selected are instant (`transition: none`, overriding the global `a` colour transition), pressed uses the selected tone. On coarse pointers a pseudo-element extends each target to ~44px.
+**Navigational controls are 8px rects** (switcher items, util links, home mark, mode toggle). Hover and selected are instant (`transition: none`, overriding the global `a` colour transition), pressed uses the selected tone. On coarse pointers a pseudo-element extends each target to ~44px.
 
 The chrome sits outside `main`, so it stays still between pages while the content fades in (see §6).
 
@@ -516,7 +516,7 @@ Two ambient animations, both gated on `prefers-reduced-motion: no-preference`:
 
 When adding a new product page or section:
 
-1. Start with the page chrome: `<header class="sticky-chrome">` with unified-bar (back-link glyph + nav-text + product-switcher + mode toggle).
+1. Start with the page chrome: `<header class="sticky-chrome">` with unified-bar (GP home mark with .home-mark-name + product-switcher + mode toggle).
 2. Hero: app-identity block (icon + name + platform), headline, sub, CTA group (one primary pill at most).
 3. Product showcase: plates with device frames (skip if no screenshots yet).
 4. "The idea": a `.section-label` `h2` plus the pullquote, one per page.

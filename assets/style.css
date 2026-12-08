@@ -434,32 +434,11 @@ main { position: relative; overflow-x: clip; }
 }
 
 
-/* Glyph */
-.nav-glyph {
-  display: inline-block;
-  opacity: 0.55;
-  flex-shrink: 0;
-}
-
-/* One fixed glyph slot on home (the // svg) and product pages (the chevron
-   icon font), so "Penston Studio" sits at the same x and y on both. They used
-   to differ by ~6px across and 2px down, which showed as a jump when the back
-   link navigated home. The chevron is wider than the slot and overflows it
-   evenly. */
-.unified-bar .nav-mark .nav-glyph {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 11px;
-  height: 18px;
-  line-height: 1;
-}
-
-/* Authoritative box model — identical on home (a) and product (a.back-link) */
+/* The GP mark link, the same on every page (home, 404, projects, notes) */
 .unified-bar .nav-mark {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 10px;
   justify-self: start;      /* prevent 1fr column stretching the element */
   /* The wordmark is the site's name, so it wears the display face (width 115
      is inherited from <html>), like the name on gpenston.com. */
@@ -475,9 +454,6 @@ main { position: relative; overflow-x: clip; }
   user-select: none;
   white-space: nowrap;
   transition: none;
-}
-@media (hover: hover) {
-  .unified-bar .nav-mark:hover .nav-glyph { opacity: 0.85; }
 }
 
 .hero-name {
@@ -811,47 +787,13 @@ main { position: relative; overflow-x: clip; }
   cursor: default;
 }
 
-/* ----- Product page hero ------------------------------------------- */
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--text-primary);
-}
-/* Heavier chevron (Remixicon, replacing the thin inline SVG) + a stronger,
-   pill-background hover — scoped to .back-link so the home page's `//`
-   wordmark (which shares .nav-mark) is untouched. */
-.back-link .nav-glyph {
-  font-size: 17px;
-  opacity: 0.85;
-  transition: transform 0.2s, opacity 150ms ease-out;
-}
-.unified-bar .nav-mark.back-link {
-  border-radius: var(--r-md);
-  padding: 5px 10px;
-  margin: -5px -10px;
-  transition: none;
-}
-@media (hover: hover) {
-  .unified-bar .nav-mark.back-link:hover {
-    background: var(--bg-secondary);
-  }
-}
-.unified-bar .nav-mark.back-link:active {
-  background: var(--bg-tertiary);
-}
-@media (hover: hover) {
-  .unified-bar .nav-mark.back-link:hover .nav-glyph {
-    opacity: 1;
-    transform: translateX(-3px);
-  }
-}
-
-/* ----- Home mark (home and 404) -------------------------------------
-   The GP monogram, as on gpenston.com's home bar. No name beside it: the
-   hero h1 already says "Penston Studio" (2026-12-08; the bar was empty
-   apart from the toggle before). Same tinted 8px rect on hover as the back
-   link. The left margin is 3px more than the padding: the G's ink starts
+/* ----- Home mark (every page) ----------------------------------------
+   The GP monogram links home from every page, as on gpenston.com. Home
+   shows it alone (the hero h1 already says "Penston Studio"); project and
+   notes pages add the name beside it on desktop and drop it on phones,
+   like the portfolio's mark and "George Penston". It replaced the back
+   caret on 2026-12-08, which read as a stray glyph on phones. Tinted 8px
+   rect on hover. The left margin is 3px more than the padding: the G's ink starts
    about 2px inside its box and its round edge overshoots 1px to read as
    flush with the gutter, the same correction gpenston.com makes. */
 .unified-bar .nav-mark.home-mark {
@@ -859,6 +801,8 @@ main { position: relative; overflow-x: clip; }
   padding: 4px;
   margin: -4px -4px -4px -7px;
 }
+/* The rect ends 10px past the name, matching the nav links' padding. */
+.home-mark-name { padding-right: 6px; }
 @media (hover: hover) {
   .unified-bar .nav-mark.home-mark:hover { background: var(--bg-secondary); }
 }
@@ -1785,8 +1729,8 @@ main {
   }
   .gp-logo { width: 32px; height: 32px; }
 
-  /* Back-link: glyph only on mobile — text too wide at narrow widths */
-  .unified-bar .back-link-text { display: none; }
+  /* Home mark: logo only on phones, like gpenston.com */
+  .unified-bar .home-mark-name { display: none; }
   .section-block { padding-top: 48px; }
 
   /* Atmosphere: scale rays down on mobile, slightly faster rotation for smaller SVG */
@@ -1830,10 +1774,9 @@ main {
     transform: translateY(-50%);
   }
   .mode-toggle::before { inset-inline: -6px; }
-  /* The back link is glyph-only on phones (about 31px wide), so the shared
-     inset-inline: 0 left a target narrower than 44px. Widen the invisible
-     target only; the visible mark does not move. */
-  .unified-bar .nav-mark::before { inset-inline: -7px; }
+  /* The mark is about 40px wide on phones, so the shared inset-inline: 0
+     left a target narrower than 44px. Widen the invisible target only. */
+  .unified-bar .nav-mark::before { inset-inline: -4px; }
 }
 
 @media (min-width: 640px) { .nowrap { white-space: nowrap; } }
