@@ -317,7 +317,7 @@ without that conflict, if it's worth another pass later.
 
 Three radius tiers: **4px** for content and media (images, plates, cards,
 tiles, code, device mocks), **8px** for controls and hover surfaces (nav links,
-mode toggle, chips, back link), and full-round for pills, avatars and dots.
+mode toggle, chips, home mark), and full-round for pills, avatars and dots.
 App icons that ship their own baked-in shape are masked to a squircle rather
 than double-framed.
 
@@ -333,7 +333,7 @@ mix them: a pill on a nav link or a rect on a CTA breaks the rule.
   hairline pill (`--border-medium`) in both modes. Press is `scale(0.97)` over
   150ms, `transform` only, off under reduced motion. The Mac App Store badge is
   used verbatim.
-- **Nav links, product switcher, back link, mode toggle.** 8px rects. Hover is
+- **Nav links, product switcher, home mark, mode toggle.** 8px rects. Hover is
   instant (no transition: they are crossed constantly, and the global `a` color
   transition is overridden); pressed and selected share the `--bg-tertiary`
   tone. The active switcher item is a non-interactive filled `span`.
