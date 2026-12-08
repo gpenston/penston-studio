@@ -120,7 +120,7 @@ never a phrase.
 
 | Token | Size | Weight | Usage |
 |---|---|---|---|
-| `hero-name` | `clamp(44px, 6.5vw, 84px)` | 800 | Home h1 — "Penston Studio" (the studio leads; "George Penston" is the small `.hero-byline` beneath it, on the section-heading step, and the home page carries no wordmark in the bar) |
+| `hero-name` | `clamp(44px, 6.5vw, 84px)` | 800 | Home h1 — "Penston Studio" (the studio leads; "George Penston" is the small `.hero-byline` beneath it, on the section-heading step, and the home bar carries the GP mark, not a wordmark) |
 | `hero-headline` | `clamp(44px, 7vw, 84px)` | 800 | Product h1 — "Convert anything to Markdown." |
 | `big-h2` | `clamp(36px, 6vw, 56px)` | 700 | Section headlines |
 | `pullquote` | `clamp(22px, 3.2vw, 34px)` | 600 | Editorial pullquote (carries the highlight marker); Hanken, not Archivo |
@@ -233,25 +233,27 @@ A single `position: sticky` `<header class="sticky-chrome">` (a landmark) shared
 ```html
 <header class="sticky-chrome">
   <div class="unified-bar">
-    <!-- Left: home = an empty cell (the hero leads with "Penston Studio", so the
-         bar carries no wordmark; the cell keeps the toggle on the right);
-         product pages = back-link -->
-    <div aria-hidden="true"></div>
-    <!-- Centre: home = empty div; product pages = .product-switcher; notes = .page-util-links -->
-    <div aria-hidden="true"></div>
+    <!-- Left: home and 404 = the GP mark (a.nav-mark.home-mark, no wordmark);
+         product and notes pages = back-link -->
+    <a class="nav-mark home-mark" aria-label="Penston Studio, home">…</a>
+    <!-- Centre: home, 404 and product pages = nav.unified-nav > ul.product-switcher;
+         notes = .page-util-links -->
+    <nav class="unified-nav" aria-label="Projects">…</nav>
     <!-- Right: mode toggle -->
     <div class="unified-actions"><!-- mode-toggle button --></div>
   </div>
 </header>
 ```
 
-**The home page has no wordmark in the bar** (changed 2026-10-31): the hero already leads with "Penston Studio" (h1) and a small `.hero-byline` "George Penston" beneath it. The "// Penston Studio" mark (`.nav-mark` with a `//` glyph) is gone from `index.html`; the 404 page still has it. The wordmark text, wherever it appears, is Archivo 15px/700 (width 115, inherited from `<html>`) in `--text-primary`, the same face as the name on gpenston.com. **On product pages** the left slot is a back-link (`<a class="back-link nav-mark" aria-label="Penston Studio">`) with a chevron glyph and `<span class="back-link-text nav-text">`. The label is on the link because the text is hidden at ≤600px.
+**The home page has no wordmark in the bar** (changed 2026-10-31): the hero already leads with "Penston Studio" (h1) and a small `.hero-byline` "George Penston" beneath it. **Since 2026-12-08 the home bar carries the full nav from first paint**, matching gpenston.com: the GP monogram on the left (`.home-mark`, 35px, 32px on phones, blend rules copied from the portfolio's `.gp-logo`) and the product switcher in the centre with no active pill. Before that the home bar held only the toggle, so the projects only appeared in the bar once you opened one. The 404 page uses the same bar (absolute paths); the "// Penston Studio" mark is gone everywhere. We chose "always shown" over "reveal on scroll": the bar is already sticky, gpenston.com shows its nav from the start, and a reveal would hide the links from the first view and add a motion state with focus to manage. The wordmark text, wherever it appears, is Archivo 15px/700 (width 115, inherited from `<html>`) in `--text-primary`, the same face as the name on gpenston.com. **On product pages** the left slot is a back-link (`<a class="back-link nav-mark" aria-label="Penston Studio">`) with a chevron glyph and `<span class="back-link-text nav-text">`. The label is on the link because the text is hidden at ≤600px.
 
 **Navigational controls are 8px rects** (switcher items, util links, back link, mode toggle). Hover and selected are instant (`transition: none`, overriding the global `a` colour transition), pressed uses the selected tone. On coarse pointers a pseudo-element extends each target to ~44px.
 
 The chrome sits outside `main`, so it stays still between pages while the content fades in (see §6).
 
-### Product switcher (product pages only)
+### Product switcher (home, 404 and product pages)
+
+Wrapped in `<nav class="unified-nav" aria-label="Projects">`; the active item's `<span>` carries `aria-current="page"`. On home and 404 neither item is active. On phones the item padding eases from 10px to 6px between 324px and 308px so the bar stays one row on a 320px phone; below 310 CSS px (Safari's aA text size at 125–150%) the switcher drops to a second, centred row (`@media (max-width: 309px)`) instead of running off the screen.
 
 ```html
 <ul class="product-switcher">
@@ -401,7 +403,7 @@ Two ambient animations, both gated on `prefers-reduced-motion: no-preference`:
 
 ### Page navigation — switcher-only view transition
 
-`@view-transition { navigation: auto; }` with the root hard-cut (`animation: none`). Only `.product-switcher` has a `view-transition-name`, so between product pages the active pill cross-fades over 200ms, matching gpenston.com's persistent header (`.nav-link { transition: color 0.2s, background 0.2s }`). Home has no switcher, so it fades in or out. `main`'s CSS entrance plays underneath the hard-cut root.
+`@view-transition { navigation: auto; }` with the root hard-cut (`animation: none`). Only `.product-switcher` has a `view-transition-name`, so between product pages the active pill cross-fades over 200ms, matching gpenston.com's persistent header (`.nav-link { transition: color 0.2s, background 0.2s }`). Home and 404 carry the switcher with no active pill, so navigating from home to a project cross-fades that project's pill in. `main`'s CSS entrance plays underneath the hard-cut root.
 
 - Don't name the root or anything inside `main`. A whole-page crossfade raced the reveal cascade through three rounds of patches in Sep 2026.
 - `html.vt-mode .product-switcher` drops the name so the mode wipe stays one layer.
