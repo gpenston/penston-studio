@@ -847,6 +847,38 @@ main { position: relative; overflow-x: clip; }
   }
 }
 
+/* ----- Home mark (home and 404) -------------------------------------
+   The GP monogram, as on gpenston.com's home bar. No name beside it: the
+   hero h1 already says "Penston Studio" (2026-12-08; the bar was empty
+   apart from the toggle before). Same tinted 8px rect on hover as the back
+   link. The left margin is 3px more than the padding: the G's ink starts
+   about 2px inside its box and its round edge overshoots 1px to read as
+   flush with the gutter, the same correction gpenston.com makes. */
+.unified-bar .nav-mark.home-mark {
+  border-radius: var(--r-md);
+  padding: 4px;
+  margin: -4px -4px -4px -7px;
+}
+@media (hover: hover) {
+  .unified-bar .nav-mark.home-mark:hover { background: var(--bg-secondary); }
+}
+.unified-bar .nav-mark.home-mark:active { background: var(--bg-tertiary); }
+
+/* Blend rules copied from gpenston.com's .gp-logo: multiply in light with
+   the teal G (the pastel washes out on white), screen in dark with both
+   letters lifted a touch. */
+.gp-logo {
+  display: block;
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+}
+.gp-logo .gp-letter { mix-blend-mode: multiply; }
+.gp-logo .gp-g { fill: var(--accent-cool); }
+[data-mode="dark"] .gp-logo .gp-letter { mix-blend-mode: screen; }
+[data-mode="dark"] .gp-logo .gp-g { fill: #b8e8f0; }
+[data-mode="dark"] .gp-logo .gp-p { fill: #f47428; }
+
 .app-identity {
   display: flex;
   align-items: center;
@@ -1744,7 +1776,14 @@ main {
      desktop but comfortable — 4px 6px read cramped, especially on the
      filled active pill */
   .product-switcher-item > a,
-  .product-switcher-item > span { gap: 6px; padding: 6px 10px; }
+  .product-switcher-item > span {
+    gap: 6px;
+    /* 10px side padding from 324px up, easing to 6px at 308px, so the mark,
+       both projects and the toggle stay on one row on a 320px phone with a
+       few px to spare (measured from the font's advance widths). */
+    padding: 6px clamp(6px, calc((100vw - 284px) / 4), 10px);
+  }
+  .gp-logo { width: 32px; height: 32px; }
 
   /* Back-link: glyph only on mobile — text too wide at narrow widths */
   .unified-bar .back-link-text { display: none; }
@@ -1755,6 +1794,24 @@ main {
 
   /* Page util links: hidden on mobile — accessible by scrolling to sections */
   .page-util-links { display: none; }
+}
+
+/* ----- Large text: the bar wraps instead of overflowing ---------------
+   Safari's text size (aA) zooms the page, which shrinks the CSS viewport.
+   Below about 310 CSS px (a 375px phone at 125%, any iPhone at 150%) the
+   one-row bar no longer fits, so the projects drop to a second, centred
+   row under the mark and toggle, and wrap again at extreme sizes. The
+   12px row gap keeps the 44px touch targets of the two rows apart. */
+@media (max-width: 309px) {
+  .unified-bar {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "mark actions" "nav nav";
+    row-gap: 12px;
+  }
+  .unified-bar > .nav-mark { grid-area: mark; }
+  .unified-bar > .unified-actions { grid-area: actions; }
+  .unified-bar > .unified-nav { grid-area: nav; justify-self: center; }
+  .product-switcher { flex-wrap: wrap; row-gap: 12px; }
 }
 
 /* ----- Touch hit areas ------------------------------------------------
